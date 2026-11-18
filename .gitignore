@@ -1,0 +1,10 @@
+# Compiled C++ executables
+*.exe
+*.o
+*.out
+
+# Linux executable
+/main
+
+# Temporary build files
+/build/
