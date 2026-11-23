@@ -5,9 +5,21 @@
 
 using namespace std;
 
+struct Order {
+    int orderId;
+    string stockSymbol;
+    int quantity;
+    double price;
+    bool isBuyOrder;
+};
+
 int main()
 {
-    cout<< "Welcome to Mini Trading Exchange!" << endl;
+    Order firstOrder;
+    firstOrder.orderId = 1;
+    firstOrder.stockSymbol = "AAPL";
+
+    cout << "Welcome to Mini Trading Exchange!" << endl;
     bool running = true;
 
     double accountBalance = 5000.00;
