@@ -34,8 +34,23 @@ int main()
     cout << "4. Exit" << endl;
     int menuChoice;
     cout << "Select an option (1-4):" << endl;
-    cin >> menuChoice;
-    cin.ignore (10000, '\n');
+   string  menuInput;
+   if(!getline(cin, menuInput)) {
+    break;
+   }
+
+   istringstream menuStream(menuInput);
+   menuStream >> menuChoice;
+
+   if (menuStream.fail() || !(menuStream >> ws).eof()) {
+    cout << "Invalid input! Please enter a whole number." << endl;
+    continue;
+   }
+
+   if (menuChoice < 1 || menuChoice > 4) {
+    cout << "Invalid option! Please select 1-4." << endl;
+    continue;
+   }
 
     int quantity = 10;
     double price = 185.50;
@@ -52,12 +67,12 @@ int main()
     if (inputStream.fail() || !(inputStream >> ws).eof())
     {
         cout << "Invalid input! Please enter a whole number." << endl;
-        return 1;
+        continue;
     }
     if (quantity <= 0)
     {
         cout << "Invalid quantity! Please enter a positive number." << endl;
-        return 1;
+        continue;
     }
 
     double totalCost = quantity * price;
@@ -78,8 +93,21 @@ int main()
 else if (menuChoice == 2) {
     cout << "How many shares would you like to sell?" << endl;
     int sellQuantity;
-    cin >> sellQuantity;
-    if (sellQuantity <= 0 || sellQuantity > sharesOwned) {
+    string userInput;
+    getline(cin, userInput);
+
+    istringstream inputStream(userInput);
+    inputStream >> sellQuantity;
+    
+    if (inputStream.fail() || !(inputStream >> ws).eof())
+    {
+        cout << "Invalid input! Please enter a whole number." << endl;
+        continue;
+    }
+    if (sellQuantity <= 0) {
+        cout << "Invalid quantity! Please enter a positive number." << endl;
+    }
+    else if (sellQuantity > sharesOwned) {
         cout << "Insufficient shares to complete sale." << endl;
     }
     else {
