@@ -143,9 +143,10 @@ int main()
     cout << "2. Sell Shares" << endl;
     cout << "3. View Account Balance" << endl;
     cout << "4. View Order Book" << endl;
-    cout << "5. Exit" << endl;
+    cout << "5. Run Matching Engine Demo" << endl;
+    cout << "6. Exit" << endl;
     int menuChoice;
-    cout << "Select an option (1-5):" << endl;
+    cout << "Select an option (1-6):" << endl;
    string  menuInput;
    if(!getline(cin, menuInput)) {
     break;
@@ -159,8 +160,8 @@ int main()
     continue;
    }
 
-   if (menuChoice < 1 || menuChoice > 5) {
-    cout << "Invalid option! Please select 1-5." << endl;
+   if (menuChoice < 1 || menuChoice > 6) {
+    cout << "Invalid option! Please select 1-6." << endl;
     continue;
    }
 
@@ -246,7 +247,29 @@ else if (menuChoice == 3)
 else if (menuChoice == 4) {
     displayOrderBook(buyOrders, sellOrders);
 }
-else if (menuChoice == 5) {
+else if(menuChoice == 5) {
+    cout << "\n==== ARCSTONE MATCHING ENGINE DEMO ====\n" << endl;
+
+    vector<Order> demoBuys;
+    vector<Order> demoSells;
+
+    demoBuys.push_back(createOrder(1, "AAPL", 10, 190.00, true));
+
+    demoSells.push_back(createOrder(2, "AAPL", 4, 185.00, false));
+    demoSells.push_back(createOrder(3, "AAPL", 3, 187.00, false));
+
+    sortOrderBook(demoBuys, demoSells);
+
+    cout << "\n==== INITIAL ORDER BOOK ====\n";
+    displayOrderBook(demoBuys, demoSells);
+
+    cout << "\n==== EXECUTING MATCHES ====\n" << endl;
+    matchOrders(demoBuys, demoSells);
+
+    cout << "\n==== REMAINING OPEN ORDERS ====\n" << endl;
+    displayOrderBook(demoBuys, demoSells);
+}
+else if (menuChoice == 6) {
     cout << "Thank you for using ARCSTONE!" << endl;
     running = false;
 }
