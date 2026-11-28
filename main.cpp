@@ -38,9 +38,26 @@ void displayOrder(const Order& order) {
 
 }
 
+ void displayOrderBook( const vector<Order>& buyOrders, const vector<Order>& sellOrders) {
+        
+    cout << "\n==== ARCSTONE ORDER BOOK ====\n" << endl;
+
+    cout << "\nBUY ORDERS:\n" << endl;
+
+    for (const Order& order : buyOrders) {
+        displayOrder(order);
+    }
+
+    cout << "\nSELL ORDERS: \n" << endl;
+
+    for (const Order& order : sellOrders) {
+        displayOrder(order);
+    }
+    }
+
 int main()
 {
-    cout << "Welcome to Mini Trading Exchange!" << endl;
+    cout << "Welcome to ARCSTONE!" << endl;
     bool running = true;
 
     double accountBalance = 5000.00;
@@ -57,9 +74,10 @@ int main()
     cout << "1. Buy Shares" << endl;
     cout << "2. Sell Shares" << endl;
     cout << "3. View Account Balance" << endl;
-    cout << "4. Exit" << endl;
+    cout << "4. View Order Book" << endl;
+    cout << "5. Exit" << endl;
     int menuChoice;
-    cout << "Select an option (1-4):" << endl;
+    cout << "Select an option (1-5):" << endl;
    string  menuInput;
    if(!getline(cin, menuInput)) {
     break;
@@ -73,8 +91,8 @@ int main()
     continue;
    }
 
-   if (menuChoice < 1 || menuChoice > 4) {
-    cout << "Invalid option! Please select 1-4." << endl;
+   if (menuChoice < 1 || menuChoice > 5) {
+    cout << "Invalid option! Please select 1-5." << endl;
     continue;
    }
 
@@ -149,6 +167,7 @@ else if (menuChoice == 2) {
         sellOrders.push_back(sellOrder);
 
         cout << "Sale completed. Remaining shares: " << sharesOwned << endl;
+        cout << "Account Balance: $" << fixed << setprecision(2) << accountBalance << endl;
     }
 }
 else if (menuChoice == 3) 
@@ -157,7 +176,10 @@ else if (menuChoice == 3)
     cout << "Shares Owned: " << sharesOwned << endl;
 }
 else if (menuChoice == 4) {
-    cout << "Thank you for using The Trading Exchange!" << endl;
+    displayOrderBook(buyOrders, sellOrders);
+}
+else if (menuChoice == 5) {
+    cout << "Thank you for using ARCSTONE!" << endl;
     running = false;
 }
 }
