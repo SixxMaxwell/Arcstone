@@ -65,13 +65,13 @@ Arcstone is developed in C++ using the Standard Template Library (STL).
 Clone the repository:
 
 ```bash
-git clone https://github.com/SixxMAxwell/Mini-Trading-Exchange.git
+git clone https://github.com/SixxMAxwell/Arcstone.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd Mini-Trading-Exchange
+cd Arcstone
 ```
 
 Compile the source code:
