@@ -3,6 +3,8 @@
 #include <iomanip>
 #include <sstream>
 #include <vector>
+#include<algorithm>
+#include<limits>
 
 
 using namespace std;
@@ -11,6 +13,7 @@ struct Order {
     int orderId;
     string stockSymbol;
     int quantity;
+    int remainingQuantity;
     double price;
     bool isBuyOrder;
 };
@@ -21,6 +24,7 @@ Order createOrder(int orderId, string stockSymbol, int quantity, double price, b
     newOrder.orderId = orderId;
     newOrder.stockSymbol = stockSymbol;
     newOrder.quantity = quantity;
+    newOrder.remainingQuantity = quantity;
     newOrder.price = price;
     newOrder.isBuyOrder = isBuyOrder;
 
@@ -32,7 +36,7 @@ void displayOrder(const Order& order) {
         << setfill(' ') << "|"
         << order.stockSymbol << "|"
         <<(order.isBuyOrder ? "Buy" : "Sell") << "|"
-        <<order.quantity << "shares | $"
+        <<order.remainingQuantity << "shares | $"
         << fixed << setprecision(2) << order.price
         << endl;
 
@@ -53,6 +57,70 @@ void displayOrder(const Order& order) {
     for (const Order& order : sellOrders) {
         displayOrder(order);
     }
+    }
+
+    bool canMatch(const Order& buyOrder, const Order& sellOrder) {
+        return buyOrder.isBuyOrder &&
+        !sellOrder.isBuyOrder &&
+        buyOrder.stockSymbol == sellOrder.stockSymbol &&
+        buyOrder.price >= sellOrder.price &&
+        buyOrder.remainingQuantity > 0 &&
+        sellOrder.remainingQuantity >0;
+    }
+    void executeMatch(Order& buyOrder, Order& sellOrder) {
+        if (!canMatch(buyOrder, sellOrder)) {
+            cout << "Orders cannot be matched." << endl;
+            return;
+        }
+        int matchedQuantity = min(buyOrder.remainingQuantity, sellOrder.remainingQuantity);
+
+        buyOrder.remainingQuantity -= matchedQuantity;
+        sellOrder.remainingQuantity -= matchedQuantity;
+
+        cout<< "\n==== TRADE EXECUTED ====" << endl;
+        cout << "Stock: " << buyOrder.stockSymbol << endl;
+        cout << "Shares Matched: " << matchedQuantity << endl;
+        cout << "Buy order remaining: " << buyOrder.remainingQuantity << endl;
+        cout << "Sell order remaining: " << sellOrder.remainingQuantity << endl;
+    }
+    bool compareBuyOrders(const Order& a, const Order& b) {
+        if (a.price != b.price) {
+            return a.price > b.price;
+        }
+        return a.orderId < b.orderId;
+    }
+    bool compareSellOrders(const Order& a, const Order& b) {
+        if (a.price != b.price) {
+            return a.price < b.price;
+        }
+        return a.orderId < b.orderId;
+    }
+    void sortOrderBook(vector<Order>& buyOrders, vector<Order>& sellOrders) {
+        sort(buyOrders.begin(), buyOrders.end(), compareBuyOrders);
+        sort(sellOrders.begin(), sellOrders.end(), compareSellOrders);
+    }
+
+    void matchOrders(vector<Order>& buyOrders, vector<Order>& sellOrders) {
+        sortOrderBook(buyOrders, sellOrders);
+
+        while (!buyOrders.empty() && !sellOrders.empty()) {
+            Order& buyOrder = buyOrders.front();
+            Order& sellOrder = sellOrders.front();
+
+            if (!canMatch(buyOrder, sellOrder)) {
+                break;
+            }
+            executeMatch(buyOrder, sellOrder);
+            bool buyFilled = (buyOrder.remainingQuantity == 0);
+            bool sellFilled = (sellOrder.remainingQuantity == 0);
+
+            if (buyFilled) {
+                buyOrders.erase(buyOrders.begin());
+            }
+            if (sellFilled) {
+                sellOrders.erase(sellOrders.begin());
+            }
+        }
     }
 
 int main()
