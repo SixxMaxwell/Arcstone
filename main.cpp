@@ -2,6 +2,8 @@
 #include <string>
 #include <iomanip>
 #include <sstream>
+#include <vector>
+
 
 using namespace std;
 
@@ -13,17 +15,41 @@ struct Order {
     bool isBuyOrder;
 };
 
+Order createOrder(int orderId, string stockSymbol, int quantity, double price, bool isBuyOrder) {
+    Order newOrder;
+
+    newOrder.orderId = orderId;
+    newOrder.stockSymbol = stockSymbol;
+    newOrder.quantity = quantity;
+    newOrder.price = price;
+    newOrder.isBuyOrder = isBuyOrder;
+
+    return newOrder;
+}
+
+void displayOrder(const Order& order) {
+    cout << setfill('0') << setw(6) << order.orderId 
+        << setfill(' ') << "|"
+        << order.stockSymbol << "|"
+        <<(order.isBuyOrder ? "Buy" : "Sell") << "|"
+        <<order.quantity << "shares | $"
+        << fixed << setprecision(2) << order.price
+        << endl;
+
+}
+
 int main()
 {
-    Order firstOrder;
-    firstOrder.orderId = 1;
-    firstOrder.stockSymbol = "AAPL";
-
     cout << "Welcome to Mini Trading Exchange!" << endl;
     bool running = true;
 
     double accountBalance = 5000.00;
     int sharesOwned = 0;
+
+    vector<Order> buyOrders;
+    vector<Order> sellOrders;
+
+    int nextOrderId = 1;
 
     while (running) {
 
@@ -53,7 +79,6 @@ int main()
    }
 
     int quantity = 10;
-    double price = 185.50;
     string stockSymbol = "AAPL";
     double stockPrice = 185.50;
 
@@ -75,12 +100,16 @@ int main()
         continue;
     }
 
-    double totalCost = quantity * price;
+    double totalCost = quantity * stockPrice;
     if (totalCost <= accountBalance)
     { 
         cout << "you have enough funds!" << endl;
         accountBalance = accountBalance - totalCost;
         sharesOwned += quantity;
+        
+        Order buyOrder = createOrder(nextOrderId++, stockSymbol, quantity, stockPrice, true);
+        buyOrders.push_back(buyOrder);
+
         cout << "Remaining Balance: $" << fixed << setprecision(2) << accountBalance << endl;
         cout << "Shares Owned: " << sharesOwned << endl;
     }
@@ -114,6 +143,11 @@ else if (menuChoice == 2) {
         double saleProceeds = sellQuantity * stockPrice;
         accountBalance += saleProceeds;
         sharesOwned -= sellQuantity;
+
+        Order sellOrder = createOrder(nextOrderId++, stockSymbol, sellQuantity, stockPrice, false);
+
+        sellOrders.push_back(sellOrder);
+
         cout << "Sale completed. Remaining shares: " << sharesOwned << endl;
     }
 }
